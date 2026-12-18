@@ -51,8 +51,8 @@ document.addEventListener("DOMContentLoaded",()=>{
  function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
  function desktop(){
   setup.querySelector("#desktop-area")?.remove();
-  setup.classList.add("desktop-mode");applyTheme(theme);
-  $("header-title").textContent="SpeedOS";$("header-subtitle").textContent=t("desktop");$("header-tag").textContent="";$("footer").style.display="none";
+  document.body.classList.add("desktop-running");setup.classList.add("desktop-mode");applyTheme(theme);
+  $("header-title").textContent="SpeedOS";$("header-subtitle").textContent=t("desktop");$("header-tag").textContent="";setup.querySelector("header").style.display="none";$("footer").style.display="none";
   $("content")?.remove();
   const area=document.createElement("div");area.id="desktop-area";area.className="desktop-area";
   area.innerHTML=`<div class="desktop-icons">
@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   area.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
   area.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{openApp(b.dataset.open);$("start-menu").classList.add("hidden");}));
   $("start-button").onclick=()=>$("start-menu").classList.toggle("hidden");
-  $("power-demo").onclick=()=>{area.remove();setup.classList.remove("desktop-mode","light-theme");document.documentElement.style.colorScheme="dark";$("footer").style.display="";welcome();};
+  $("power-demo").onclick=()=>{area.remove();document.body.classList.remove("desktop-running");setup.classList.remove("desktop-mode","light-theme");setup.querySelector("header").style.display="";document.documentElement.style.colorScheme="dark";$("footer").style.display="";welcome();};
   const clock=()=>{$("clock").textContent=new Intl.DateTimeFormat(lang==="en"?"en-CA":"fr-CA",{hour:"2-digit",minute:"2-digit"}).format(new Date());};clock();
   openApp("about");
  }
