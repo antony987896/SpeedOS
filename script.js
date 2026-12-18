@@ -5,129 +5,142 @@ document.addEventListener("DOMContentLoaded", () => {
   const setup = document.getElementById("setup");
   const step = document.getElementById("step");
   const indicator = document.getElementById("step-indicator");
-
   if (!boot || !setup || !step || !indicator) return;
 
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+  let lang = "fr";
   let selectedDisk = "64 Go";
   let username = "";
 
-  function showStep(number, total, html) {
-    indicator.textContent = `ÉTAPE ${number} SUR ${total}`;
-    step.innerHTML = html;
+  const words = {
+    fr: {
+      stage:n=>`ÉTAPE ${n} SUR 4`, welcome:"BIENVENUE", install:"Installer SpeedOS",
+      warning:"<strong>Simulation uniquement.</strong> Aucun fichier ne sera supprimé et aucune modification ne sera apportée à votre véritable appareil. Les disques affichés sont fictifs.",
+      language:"Langue", keyboard:"Disposition du clavier", fr:"Français (Canada)", en:"English (Canada)", ca:"Canadien français", us:"US", next:"Continuer →",
+      location:"EMPLACEMENT", diskTitle:"Choisir un disque fictif", diskInfo:"Ces disques sont des exemples visuels. Le simulateur ne détecte et ne modifie aucun stockage réel.",
+      disk1:"Disque de démonstration 1", disk2:"Disque de démonstration 2", fake:"Espace fictif", back:"← Retour", installDemo:"Installer dans la simulation →",
+      progress:"INSTALLATION SIMULÉE", progressTitle:"Installation de SpeedOS", preparing:"Préparation de la démonstration…",
+      statuses:["Préparation des composants…","Copie des fichiers fictifs…","Configuration de l’environnement…","Finalisation de la démonstration…","Simulation terminée !"],
+      noInstall:"Aucune installation réelle n’est effectuée. Cette animation ne fait que simuler le processus.",
+      reboot:"Redémarrer la simulation →", profile:"BIENVENUE DANS SPEEDOS", profileTitle:"Créer votre profil de démonstration",
+      profileInfo:"Choisissez un nom à afficher sur le bureau simulé. Il reste uniquement dans cette page.",
+      user:"Nom d’utilisateur", placeholder:"Ex. Alex", appearance:"Apparence", dark:"Mode sombre", light:"Mode clair", finish:"Terminer la configuration →",
+      ready:"TOUT EST PRÊT", hello:"Bienvenue sur SpeedOS, ", done:"La démonstration de l’installation est terminée.",
+      desktop:"Bureau de démonstration • Profil : ", diskSelected:"Disque fictif sélectionné : ",
+      reminder:"Rappel : ceci est une simulation web. Aucun système d’exploitation n’a été installé sur votre appareil.",
+      restart:"Recommencer la démonstration", userDefault:"Utilisateur", diskSize:"Go • Espace fictif"
+    },
+    en: {
+      stage:n=>`STEP ${n} OF 4`, welcome:"WELCOME", install:"Install SpeedOS",
+      warning:"<strong>Simulation only.</strong> No files will be deleted and no changes will be made to your actual device. The disks shown are fictional.",
+      language:"Language", keyboard:"Keyboard layout", fr:"French (Canada)", en:"English (Canada)", ca:"Canadian French", us:"US", next:"Continue →",
+      location:"LOCATION", diskTitle:"Choose a fictional disk", diskInfo:"These disks are visual examples only. The simulator does not detect or modify any real storage.",
+      disk1:"Demo disk 1", disk2:"Demo disk 2", fake:"Fictional space", back:"← Back", installDemo:"Install in simulation →",
+      progress:"SIMULATED INSTALLATION", progressTitle:"Installing SpeedOS", preparing:"Preparing the demo…",
+      statuses:["Preparing components…","Copying fictional files…","Configuring the environment…","Finishing the demo…","Simulation complete!"],
+      noInstall:"No real installation is taking place. This animation only simulates the process.",
+      reboot:"Restart simulation →", profile:"WELCOME TO SPEEDOS", profileTitle:"Create your demo profile",
+      profileInfo:"Choose a name to display on the simulated desktop. It stays on this page only.",
+      user:"Username", placeholder:"e.g. Alex", appearance:"Appearance", dark:"Dark mode", light:"Light mode", finish:"Finish setup →",
+      ready:"ALL SET", hello:"Welcome to SpeedOS, ", done:"The installation demonstration is complete.",
+      desktop:"Demo desktop • Profile: ", diskSelected:"Fictional disk selected: ",
+      reminder:"Reminder: this is a web simulation. No operating system was installed on your device.",
+      restart:"Restart the demonstration", userDefault:"User", diskSize:"GB • Fictional space"
+    }
+  };
+  const t = (key) => words[lang][key];
+  const stage = (n) => { indicator.textContent = t("stage")(n); };
+  const show = (n, html) => { stage(n); step.innerHTML = html; };
+
+  function welcome() {
+    show(1, `
+      <p class="eyebrow">${t("welcome")}</p><h1>${t("install")}</h1>
+      <p class="notice">${t("warning")}</p>
+      <label for="language">${t("language")}</label>
+      <select id="language"><option value="fr" ${lang==="fr"?"selected":""}>${t("fr")}</option><option value="en" ${lang==="en"?"selected":""}>${t("en")}</option></select>
+      <label for="keyboard">${t("keyboard")}</label>
+      <select id="keyboard"><option>${t("ca")}</option><option>US</option></select>
+      <button id="next" class="primary" type="button">${t("next")}</button>
+    `);
+    document.getElementById("language").addEventListener("change", e => {
+      lang = e.target.value === "en" ? "en" : "fr";
+      welcome();
+    });
+    document.getElementById("next").addEventListener("click", disks);
   }
 
-  function showDiskStep() {
-    showStep(2, 4, `
-      <p class="eyebrow">EMPLACEMENT</p>
-      <h2>Choisir un disque fictif</h2>
-      <p class="notice">Ces disques sont des exemples visuels. Le simulateur ne détecte et ne modifie aucun stockage réel.</p>
+  function disks() {
+    show(2, `
+      <p class="eyebrow">${t("location")}</p><h2>${t("diskTitle")}</h2>
+      <p class="notice">${t("diskInfo")}</p>
       <div class="disk-list">
-        <label class="disk-option"><input type="radio" name="disk" value="64 Go" checked><span><strong>Disque de démonstration 1</strong><small>64 Go • Espace fictif</small></span></label>
-        <label class="disk-option"><input type="radio" name="disk" value="128 Go"><span><strong>Disque de démonstration 2</strong><small>128 Go • Espace fictif</small></span></label>
+        <label class="disk-option"><input type="radio" name="disk" value="64" ${selectedDisk==="64 Go"?"checked":""}><span><strong>${t("disk1")}</strong><small>64 ${t("diskSize")}</small></span></label>
+        <label class="disk-option"><input type="radio" name="disk" value="128" ${selectedDisk==="128 Go"?"checked":""}><span><strong>${t("disk2")}</strong><small>128 ${t("diskSize")}</small></span></label>
       </div>
-      <button id="back" type="button">← Retour</button>
-      <button id="install" class="primary" type="button">Installer dans la simulation →</button>
+      <button id="back" type="button">${t("back")}</button>
+      <button id="install" class="primary" type="button">${t("installDemo")}</button>
     `);
-    document.getElementById("back").addEventListener("click", showWelcome);
+    document.getElementById("back").addEventListener("click", welcome);
     document.getElementById("install").addEventListener("click", () => {
-      const choice = document.querySelector('input[name="disk"]:checked');
-      selectedDisk = choice ? choice.value : "64 Go";
-      runInstallation();
+      const selected = document.querySelector('input[name="disk"]:checked');
+      selectedDisk = (selected?.value || "64") + " " + (lang==="en"?"GB":"Go");
+      installation();
     });
   }
 
-  function showWelcome() {
-    showStep(1, 4, `
-      <p class="eyebrow">BIENVENUE</p>
-      <h1>Installer SpeedOS</h1>
-      <p class="notice"><strong>Simulation uniquement.</strong> Aucun fichier ne sera supprimé et aucune modification ne sera apportée à votre véritable appareil. Les disques affichés sont fictifs.</p>
-      <label for="language">Langue</label>
-      <select id="language"><option value="fr">Français (Canada)</option><option value="en">English (Canada)</option></select>
-      <label for="keyboard">Disposition du clavier</label>
-      <select id="keyboard"><option>Canadien français</option><option>US</option></select>
-      <button id="next" class="primary" type="button">Continuer →</button>
+  async function installation() {
+    show(3, `
+      <p class="eyebrow">${t("progress")}</p><h2>${t("progressTitle")}</h2>
+      <p id="install-status">${t("preparing")}</p>
+      <div class="progress-track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-meta"><span id="progress-label">0 %</span><span>${t("diskSelected")}${selectedDisk}</span></div>
+      <p class="notice">${t("noInstall")}</p>
     `);
-    document.getElementById("next").addEventListener("click", showDiskStep);
-  }
-
-  async function runInstallation() {
-    showStep(3, 4, `
-      <p class="eyebrow">INSTALLATION SIMULÉE</p>
-      <h2>Installation de SpeedOS</h2>
-      <p id="install-status">Préparation de la démonstration…</p>
-      <div class="progress-track" role="progressbar" aria-label="Progression simulée" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
-      <div class="progress-meta"><span id="progress-label">0 %</span><span>Disque fictif : ${selectedDisk}</span></div>
-      <p class="notice">Aucune installation réelle n’est effectuée. Cette animation ne fait que simuler le processus.</p>
-    `);
-
-    const fill = document.getElementById("progress-fill");
-    const label = document.getElementById("progress-label");
-    const status = document.getElementById("install-status");
-    const bar = document.querySelector('[role="progressbar"]');
-    const messages = [[10,"Préparation des composants…"],[35,"Copie des fichiers fictifs…"],[62,"Configuration de l’environnement…"],[86,"Finalisation de la démonstration…"],[100,"Simulation terminée !"]];
-    for (const [percent, message] of messages) {
-      await wait(650);
-      fill.style.width = percent + "%";
-      label.textContent = percent + " %";
-      status.textContent = message;
-      bar.setAttribute("aria-valuenow", String(percent));
+    const fill=document.getElementById("progress-fill"), label=document.getElementById("progress-label");
+    const status=document.getElementById("install-status"), bar=document.querySelector('[role="progressbar"]');
+    const percentages=[10,35,62,86,100];
+    for(let i=0;i<percentages.length;i++){
+      await wait(600);
+      fill.style.width=percentages[i]+"%"; label.textContent=percentages[i]+" %";
+      status.textContent=t("statuses")[i]; bar.setAttribute("aria-valuenow",String(percentages[i]));
     }
-    step.insertAdjacentHTML("beforeend", '<button id="reboot" class="primary" type="button">Redémarrer la simulation →</button>');
-    document.getElementById("reboot").addEventListener("click", showProfileStep);
+    step.insertAdjacentHTML("beforeend", `<button id="reboot" class="primary" type="button">${t("reboot")}</button>`);
+    document.getElementById("reboot").addEventListener("click", profile);
   }
 
-  function showProfileStep() {
-    showStep(4, 4, `
-      <p class="eyebrow">BIENVENUE DANS SPEEDOS</p>
-      <h2>Créer votre profil de démonstration</h2>
-      <p>Choisissez un nom à afficher sur le bureau simulé. Il reste uniquement dans cette page.</p>
-      <label for="username">Nom d’utilisateur</label>
-      <input class="text-input" id="username" maxlength="24" autocomplete="off" placeholder="Ex. Alex">
-      <label for="theme">Apparence</label>
-      <select id="theme"><option value="dark">Mode sombre</option><option value="light">Mode clair</option></select>
-      <button id="finish" class="primary" type="button">Terminer la configuration →</button>
+  function profile() {
+    show(4, `
+      <p class="eyebrow">${t("profile")}</p><h2>${t("profileTitle")}</h2><p>${t("profileInfo")}</p>
+      <label for="username">${t("user")}</label>
+      <input class="text-input" id="username" maxlength="24" autocomplete="off" placeholder="${t("placeholder")}">
+      <label for="theme">${t("appearance")}</label>
+      <select id="theme"><option value="dark">${t("dark")}</option><option value="light">${t("light")}</option></select>
+      <button id="finish" class="primary" type="button">${t("finish")}</button>
     `);
     document.getElementById("finish").addEventListener("click", () => {
-      const field = document.getElementById("username");
-      username = field.value.trim() || "Utilisateur";
-      showDesktop(document.getElementById("theme").value);
-    });
-  }
-
-  function showDesktop(theme) {
-    const safeName = escapeText(username);
-    setup.classList.toggle("light-theme", theme === "light");
-    indicator.textContent = "CONFIGURATION TERMINÉE";
-    step.innerHTML = `
-      <p class="eyebrow">TOUT EST PRÊT</p>
-      <h2>Bienvenue sur SpeedOS, ${safeName} !</h2>
-      <p>La démonstration de l’installation est terminée.</p>
-      <div class="desktop-preview">
-        <div class="desktop-logo">S</div>
-        <h2>SpeedOS</h2>
-        <p>Bureau de démonstration • Profil : ${safeName}</p>
-        <p>Disque fictif sélectionné : ${selectedDisk}</p>
-      </div>
-      <p class="notice">Rappel : ceci est une simulation web. Aucun système d’exploitation n’a été installé sur votre appareil.</p>
-      <button id="restart" class="primary" type="button">Recommencer la démonstration</button>
-    `;
-    document.getElementById("restart").addEventListener("click", () => {
-      setup.classList.remove("light-theme");
-      showWelcome();
+      username=document.getElementById("username").value.trim() || t("userDefault");
+      desktop(document.getElementById("theme").value);
     });
   }
 
   function escapeText(value) {
-    return value.replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[char]);
+    return value.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
 
-  window.setTimeout(() => {
-    boot.classList.add("hidden");
-    setup.classList.remove("hidden");
-  }, 2200);
+  function desktop(theme) {
+    setup.classList.toggle("light-theme",theme==="light");
+    indicator.textContent=lang==="en"?"SETUP COMPLETE":"CONFIGURATION TERMINÉE";
+    const safe=escapeText(username);
+    step.innerHTML=`
+      <p class="eyebrow">${t("ready")}</p><h2>${t("hello")}${safe}!</h2><p>${t("done")}</p>
+      <div class="desktop-preview"><div class="desktop-logo">S</div><h2>SpeedOS</h2>
+      <p>${t("desktop")}${safe}</p><p>${t("diskSelected")}${selectedDisk}</p></div>
+      <p class="notice">${t("reminder")}</p>
+      <button id="restart" class="primary" type="button">${t("restart")}</button>
+    `;
+    document.getElementById("restart").addEventListener("click",()=>{setup.classList.remove("light-theme");welcome();});
+  }
 
-  showWelcome();
+  window.setTimeout(()=>{boot.classList.add("hidden");setup.classList.remove("hidden");},2200);
+  welcome();
 });
