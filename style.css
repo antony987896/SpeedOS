@@ -50,3 +50,12 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
 .noscript{padding:16px;text-align:center;color:#fff}
 @media(max-width:600px){body{padding:0}.shell{border-radius:0;border:0;min-height:100vh}.screen{min-height:100vh}.content{margin:38px auto;padding:0 22px;min-height:unset}header{padding:18px 20px}footer{padding:16px 20px;flex-direction:column}.header-tag{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.light-theme{background:#edf4ff;color:#14233a}
+.light-theme header,.light-theme footer{border-color:#ccd8e8}
+.light-theme .content p{color:#263b56}
+.light-theme .notice,.light-theme .success-panel{background:#e5f3ff;border-color:#9bc9e8;color:#163c59}
+.light-theme .desktop-preview{background:linear-gradient(145deg,#d8eaff,#f4f8ff);border-color:#9bb9d8}
+.light-theme .desktop-preview p{color:#294665}
+.light-theme .step-indicator,.light-theme label{color:#405775}
+.light-theme select,.light-theme .text-input,.light-theme .disk-option{background:#fff;color:#172b46;border-color:#b7c9df}
+.light-theme .disk-option small{color:#536b89}
