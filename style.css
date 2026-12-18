@@ -66,3 +66,32 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
 .language-button:focus-visible{outline:3px solid #7cddff;outline-offset:3px}
 .light-theme .language-button{background:#fff;color:#183653;border-color:#9bb4d0}
 .light-theme .language-button.active{background:#d9efff;border-color:#258bd0}
+
+/* SpeedOS graphical desktop experience */
+#setup.desktop-mode{min-height:100vh;width:100%;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
+#setup.desktop-mode header{background:#0c1728;position:relative;z-index:3}
+.desktop-area{position:relative;flex:1;min-height:calc(100vh - 90px);background:radial-gradient(ellipse at 65% 20%,#24649b 0,#132b50 42%,#091426 100%);overflow:hidden;padding:20px 16px 76px}
+.desktop-icons{display:grid;grid-template-columns:repeat(2,82px);grid-auto-rows:92px;gap:10px;width:max-content}
+.desktop-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 4px;background:transparent;border:1px solid transparent;color:#fff;text-shadow:0 1px 4px #000;min-width:74px}
+.desktop-icon:hover{background:#ffffff20;border-color:#ffffff35}
+.desktop-icon span{font-size:30px}.desktop-icon small{color:#fff;font-size:12px}
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:58px;display:flex;align-items:center;gap:14px;padding:8px 14px;background:#08111feF;border-top:1px solid #ffffff2a;backdrop-filter:blur(18px);z-index:6}
+.start-button{margin:0;width:42px;height:40px;padding:0;font-size:27px;background:#1d4269;color:#fff;border-radius:10px}
+.task-user{color:#d9eaff;font-size:13px}.task-clock{margin-left:auto;color:#fff;font-variant-numeric:tabular-nums}
+.start-menu{position:absolute;z-index:8;bottom:68px;left:12px;width:min(330px,calc(100vw - 24px));padding:16px;border:1px solid #ffffff30;border-radius:16px;background:#101d30f5;box-shadow:0 15px 50px #0009;backdrop-filter:blur(18px)}
+.start-menu.hidden{display:none}.start-user{display:flex;gap:10px;align-items:center;color:white;font-weight:700;padding:8px}
+.start-search{width:100%;padding:11px;border-radius:9px;border:1px solid #435b78;background:#0a1525;color:#fff;margin:10px 0}
+.start-apps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.start-apps button,.start-menu>button{margin:0;padding:12px;text-align:left;background:#1b304b;color:#fff}
+.start-menu>button{width:100%;margin-top:12px}
+.app-window{position:absolute;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 28px));min-height:250px;max-height:calc(100% - 110px);overflow:auto;border:1px solid #91b5d966;border-radius:15px;background:#f5f8ff;color:#14253b;box-shadow:0 22px 65px #0008}
+.window-title{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 17px;background:#e2ebf8;border-bottom:1px solid #c5d3e6}
+.window-title button{margin:0;width:34px;height:34px;padding:0;background:#d2deee;color:#18304d;font-size:22px}
+.window-body{padding:24px}.app-message{text-align:center}.app-message h3{font-size:23px;margin:10px}.app-message p{line-height:1.5;color:#3c506a}.app-message small{color:#526b89}
+.app-message button{margin:5px;padding:10px 13px;background:#dcecff;color:#173d63}
+.fake-address{padding:12px;margin:16px 0;background:#e7eef8;border:1px solid #c4d3e6;border-radius:9px;color:#315271;overflow-wrap:anywhere}
+.about-mark{margin:auto;width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#47c8ff,#3858ec);color:white;font-size:40px;font-weight:900}
+.light-theme #setup{background:#dcecff;color:#14233a}.light-theme #setup header{background:#eef5ff;color:#14233a}
+.light-theme .desktop-area{background:radial-gradient(ellipse at 65% 20%,#c5e6ff 0,#8ebde7 45%,#6d91c3 100%)}
+.light-theme .desktop-icon{color:#102847;text-shadow:none}.light-theme .desktop-icon small{color:#102847}
+.light-theme .taskbar{background:#e8f3ffed;border-color:#a8c2df}.light-theme .task-user,.light-theme .task-clock{color:#163653}
+@media(max-width:600px){#setup.desktop-mode header{padding:12px 16px}.desktop-area{min-height:calc(100vh - 74px)}.app-window{top:46%}.taskbar{height:56px}}
