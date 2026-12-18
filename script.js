@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
  function desktop(){
   setup.querySelector("#desktop-area")?.remove();
-  setup.classList.add("desktop-mode");setup.classList.toggle("light-theme",theme==="light");
+  setup.classList.add("desktop-mode");applyTheme(theme);
   $("header-title").textContent="SpeedOS";$("header-subtitle").textContent=t("desktop");$("header-tag").textContent="";$("footer").style.display="none";
   $("content")?.remove();
   const area=document.createElement("div");area.id="desktop-area";area.className="desktop-area";
@@ -68,9 +68,14 @@ document.addEventListener("DOMContentLoaded",()=>{
   area.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
   area.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{openApp(b.dataset.open);$("start-menu").classList.add("hidden");}));
   $("start-button").onclick=()=>$("start-menu").classList.toggle("hidden");
-  $("power-demo").onclick=()=>{area.remove();setup.classList.remove("desktop-mode","light-theme");$("footer").style.display="";welcome();};
-  const clock=()=>{$("clock").textContent=new Intl.DateTimeFormat(lang==="en"?"en-CA":"fr-CA",{hour:"2-digit",minute:"2-digit"}).format(new Date());};clock();setInterval(clock,15000);
+  $("power-demo").onclick=()=>{area.remove();setup.classList.remove("desktop-mode","light-theme");document.documentElement.style.colorScheme="dark";$("footer").style.display="";welcome();};
+  const clock=()=>{$("clock").textContent=new Intl.DateTimeFormat(lang==="en"?"en-CA":"fr-CA",{hour:"2-digit",minute:"2-digit"}).format(new Date());};clock();
   openApp("about");
+ }
+ function applyTheme(mode){
+  theme=mode==="light"?"light":"dark";
+  setup.classList.toggle("light-theme",theme==="light");
+  document.documentElement.style.colorScheme=theme;
  }
  function openApp(app){
   const titles={files:t("files"),browser:t("browser"),settings:t("settings"),about:t("about")};
@@ -83,7 +88,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const windows=$("app-windows");windows.querySelectorAll(".app-window").forEach(w=>w.remove());
   const win=document.createElement("section");win.className="app-window";win.innerHTML=`<div class="window-title"><strong>${titles[app]}</strong><button class="window-close" aria-label="${t("close")}">×</button></div><div class="window-body">${contents[app]}</div>`;
   windows.appendChild(win);win.querySelector(".window-close").onclick=()=>win.remove();
-  win.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{theme=b.dataset.theme;setup.classList.toggle("light-theme",theme==="light");});
+  win.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{theme=b.dataset.theme==="light"?"light":"dark";applyTheme(theme);});
   win.querySelectorAll("[data-setlang]").forEach(b=>b.onclick=()=>{lang=b.dataset.setlang==="en"?"en":"fr";desktop();});
  }
  window.setTimeout(()=>{boot.classList.add("hidden");setup.classList.remove("hidden");},1800);
