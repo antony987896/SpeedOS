@@ -6,23 +6,23 @@
   <meta name="theme-color" content="#080d18">
   <meta name="description" content="Démonstration interactive et sans danger de SpeedOS Setup.">
   <title>SpeedOS Setup</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <main class="shell">
     <section id="boot" class="screen boot" aria-label="Démarrage de SpeedOS">
       <div class="logo" aria-hidden="true">S</div>
       <h1>SpeedOS</h1>
-      <p>Préparation du programme d’installation…</p>
+      <p id="boot-message">Préparation du programme d’installation…</p>
       <div class="loader" role="progressbar" aria-label="Chargement"><i></i></div>
     </section>
 
     <section id="setup" class="screen hidden">
       <header>
         <div class="mini-logo" aria-hidden="true">S</div>
-        <div><strong>SpeedOS Setup</strong><small>Assistant d’installation</small></div>
-        <span class="header-tag">DÉMO WEB</span>
+        <div><strong id="header-title">SpeedOS Setup</strong><small id="header-subtitle">Assistant d’installation</small></div>
+        <span class="header-tag" id="header-tag">DÉMO WEB</span>
       </header>
 
       <div class="content">
@@ -44,7 +44,7 @@
           <button id="next" class="primary">Continuer <span aria-hidden="true">→</span></button>
         </div>
       </div>
-      <footer><span>SpeedOS</span><span>Simulateur non destructif • Aucun disque réel</span></footer>
+      <footer><span id="footer-brand">SpeedOS</span><span id="footer-note">Simulateur non destructif • Aucun disque réel</span></footer>
     </section>
   </main>
   <noscript><p class="noscript">Active JavaScript pour utiliser cette démonstration.</p></noscript>
