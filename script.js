@@ -56,15 +56,23 @@ document.addEventListener("DOMContentLoaded", () => {
     show(1, `
       <p class="eyebrow">${t("welcome")}</p><h1>${t("install")}</h1>
       <p class="notice">${t("warning")}</p>
-      <label for="language">${t("language")}</label>
-      <select id="language"><option value="fr" ${lang==="fr"?"selected":""}>${t("fr")}</option><option value="en" ${lang==="en"?"selected":""}>${t("en")}</option></select>
+      <label>${t("language")}</label>
+      <div class="language-switch" role="group" aria-label="Choose language">
+        <button type="button" class="language-button ${lang==="fr"?"active":""}" data-language="fr" aria-pressed="${lang==="fr"}">Français</button>
+        <button type="button" class="language-button ${lang==="en"?"active":""}" data-language="en" aria-pressed="${lang==="en"}">English</button>
+      </div>
       <label for="keyboard">${t("keyboard")}</label>
       <select id="keyboard"><option>${t("ca")}</option><option>US</option></select>
       <button id="next" class="primary" type="button">${t("next")}</button>
     `);
-    document.getElementById("language").addEventListener("change", e => {
-      lang = e.target.value === "en" ? "en" : "fr";
-      welcome();
+    step.querySelectorAll("[data-language]").forEach(button => {
+      button.addEventListener("click", () => {
+        const nextLanguage = button.getAttribute("data-language");
+        if (nextLanguage !== "fr" && nextLanguage !== "en") return;
+        lang = nextLanguage;
+        document.documentElement.lang = lang;
+        welcome();
+      });
     });
     document.getElementById("next").addEventListener("click", disks);
   }
