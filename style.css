@@ -90,7 +90,7 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
 .app-message button{margin:5px;padding:10px 13px;background:#dcecff;color:#173d63}
 .fake-address{padding:12px;margin:16px 0;background:#e7eef8;border:1px solid #c4d3e6;border-radius:9px;color:#315271;overflow-wrap:anywhere}
 .about-mark{margin:auto;width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#47c8ff,#3858ec);color:white;font-size:40px;font-weight:900}
-.light-theme #setup{background:#dcecff;color:#14233a}.light-theme #setup header{background:#eef5ff;color:#14233a}
+.light-theme{background:#dcecff;color:#14233a}.light-theme header{background:#eef5ff;color:#14233a}
 .light-theme .desktop-area{background:radial-gradient(ellipse at 65% 20%,#c5e6ff 0,#8ebde7 45%,#6d91c3 100%)}
 .light-theme .desktop-icon{color:#102847;text-shadow:none}.light-theme .desktop-icon small{color:#102847}
 .light-theme .taskbar{background:#e8f3ffed;border-color:#a8c2df}.light-theme .task-user,.light-theme .task-clock{color:#163653}
