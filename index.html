@@ -2,36 +2,51 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Démonstration interactive et sans danger de SpeedOS Setup.">
   <title>SpeedOS Setup</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <main class="shell">
-    <section id="boot" class="screen boot">
-      <div class="logo">S</div>
+    <section id="boot" class="screen boot" aria-label="Démarrage de SpeedOS">
+      <div class="logo" aria-hidden="true">S</div>
       <h1>SpeedOS</h1>
       <p>Préparation du programme d’installation…</p>
-      <div class="loader"><i></i></div>
+      <div class="loader" role="progressbar" aria-label="Chargement"><i></i></div>
     </section>
+
     <section id="setup" class="screen hidden">
-      <header><div class="mini-logo">S</div><div><strong>SpeedOS Setup</strong><small>Installation simulée</small></div></header>
+      <header>
+        <div class="mini-logo" aria-hidden="true">S</div>
+        <div><strong>SpeedOS Setup</strong><small>Assistant d’installation</small></div>
+        <span class="header-tag">DÉMO WEB</span>
+      </header>
+
       <div class="content">
-        <p class="eyebrow">BIENVENUE</p>
-        <h1>Installer SpeedOS</h1>
-        <p class="notice">Ceci est une simulation. Aucun fichier ne sera supprimé et aucune modification ne sera apportée à votre véritable appareil. Les disques affichés sont fictifs.</p>
-        <div id="step">
+        <div class="step-indicator" id="step-indicator">ÉTAPE 1 SUR 4</div>
+        <div id="step" aria-live="polite">
+          <p class="eyebrow">BIENVENUE</p>
+          <h1>Installer SpeedOS</h1>
+          <p class="notice"><strong>Simulation uniquement.</strong> Aucun fichier ne sera supprimé et aucune modification ne sera apportée à votre véritable appareil. Les disques affichés sont fictifs.</p>
           <label for="language">Langue</label>
-          <select id="language"><option>Français (Canada)</option><option>English (Canada)</option></select>
+          <select id="language">
+            <option value="fr">Français (Canada)</option>
+            <option value="en">English (Canada)</option>
+          </select>
           <label for="keyboard">Disposition du clavier</label>
-          <select id="keyboard"><option>Canadien français</option><option>US</option></select>
-          <button id="next">Continuer</button>
+          <select id="keyboard">
+            <option>Canadien français</option>
+            <option>US</option>
+          </select>
+          <button id="next" class="primary">Continuer <span aria-hidden="true">→</span></button>
         </div>
       </div>
-      <footer>SpeedOS • Démonstration Web</footer>
+      <footer><span>SpeedOS</span><span>Simulateur non destructif • Aucun disque réel</span></footer>
     </section>
   </main>
-  <script src="script.js"></script>
+  <noscript><p class="noscript">Active JavaScript pour utiliser cette démonstration.</p></noscript>
 </body>
 </html>
