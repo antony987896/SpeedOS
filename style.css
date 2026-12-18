@@ -59,3 +59,10 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
 .light-theme .step-indicator,.light-theme label{color:#405775}
 .light-theme select,.light-theme .text-input,.light-theme .disk-option{background:#fff;color:#172b46;border-color:#b7c9df}
 .light-theme .disk-option small{color:#536b89}
+
+.language-switch{display:flex;gap:10px;margin-top:10px}
+.language-button{flex:1;margin-top:0;border:1px solid #3b587a;background:#14243a;color:#eaf4ff;padding:13px 18px;border-radius:10px}
+.language-button.active{background:#174b78;border:2px solid #55caff;color:#fff}
+.language-button:focus-visible{outline:3px solid #7cddff;outline-offset:3px}
+.light-theme .language-button{background:#fff;color:#183653;border-color:#9bb4d0}
+.light-theme .language-button.active{background:#d9efff;border-color:#258bd0}
