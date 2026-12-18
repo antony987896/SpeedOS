@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>SpeedOS Setup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="boot" class="screen boot">
+      <div class="logo">S</div>
+      <h1>SpeedOS</h1>
+      <p>Préparation du programme d’installation…</p>
+      <div class="loader"><i></i></div>
+    </section>
+    <section id="setup" class="screen hidden">
+      <header><div class="mini-logo">S</div><div><strong>SpeedOS Setup</strong><small>Installation simulée</small></div></header>
+      <div class="content">
+        <p class="eyebrow">BIENVENUE</p>
+        <h1>Installer SpeedOS</h1>
+        <p class="notice">Ceci est une simulation. Aucun fichier ne sera supprimé et aucune modification ne sera apportée à votre véritable appareil. Les disques affichés sont fictifs.</p>
+        <div id="step">
+          <label for="language">Langue</label>
+          <select id="language"><option>Français (Canada)</option><option>English (Canada)</option></select>
+          <label for="keyboard">Disposition du clavier</label>
+          <select id="keyboard"><option>Canadien français</option><option>US</option></select>
+          <button id="next">Continuer</button>
+        </div>
+      </div>
+      <footer>SpeedOS • Démonstration Web</footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
