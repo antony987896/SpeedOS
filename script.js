@@ -50,6 +50,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  }
  function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
  function desktop(){
+  setup.querySelector("#desktop-area")?.remove();
   setup.classList.add("desktop-mode");setup.classList.toggle("light-theme",theme==="light");
   $("header-title").textContent="SpeedOS";$("header-subtitle").textContent=t("desktop");$("header-tag").textContent="";$("footer").style.display="none";
   $("content")?.remove();
@@ -64,7 +65,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   <button data-open="files">📁 ${t("files")}</button><button data-open="browser">🌐 ${t("browser")}</button><button data-open="settings">⚙️ ${t("settings")}</button><button data-open="about">ⓘ ${t("about")}</button></div><button id="power-demo">⏻ ${t("shutdown")}</button></div>
   <nav class="taskbar"><button id="start-button" class="start-button" aria-label="${t("start")}">⊞</button><span class="task-user">${esc(username)}</span><span class="task-clock" id="clock"></span></nav>`;
   setup.appendChild(area);
-  area.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("dblclick",()=>openApp(b.dataset.app)));
+  area.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
   area.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{openApp(b.dataset.open);$("start-menu").classList.add("hidden");}));
   $("start-button").onclick=()=>$("start-menu").classList.toggle("hidden");
   $("power-demo").onclick=()=>{area.remove();setup.classList.remove("desktop-mode","light-theme");$("footer").style.display="";welcome();};
@@ -83,7 +84,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const win=document.createElement("section");win.className="app-window";win.innerHTML=`<div class="window-title"><strong>${titles[app]}</strong><button class="window-close" aria-label="${t("close")}">×</button></div><div class="window-body">${contents[app]}</div>`;
   windows.appendChild(win);win.querySelector(".window-close").onclick=()=>win.remove();
   win.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{theme=b.dataset.theme;setup.classList.toggle("light-theme",theme==="light");});
-  win.querySelectorAll("[data-setlang]").forEach(b=>b.onclick=()=>{const newLang=b.dataset.setlang;lang=newLang;setup.classList.remove("desktop-mode");$("desktop-area").remove();setup.classList.remove("light-theme");$("footer").style.display="";welcome();profile();username=username||"User";});
+  win.querySelectorAll("[data-setlang]").forEach(b=>b.onclick=()=>{lang=b.dataset.setlang==="en"?"en":"fr";desktop();});
  }
  window.setTimeout(()=>{boot.classList.add("hidden");setup.classList.remove("hidden");},1800);
  chrome();welcome();
